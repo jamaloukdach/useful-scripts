@@ -1,38 +1,42 @@
 # Useful Scripts
 
-Small command-line tools for everyday tasks.
+Small command-line tools for everyday tasks. The scripts use only Python's standard library and leave scanned files unchanged.
 
 ## Find duplicate files
 
-**Problem:** A folder can accumulate multiple copies of the same file under different names, making it hard to see what is taking up space.
+A folder can collect identical files under different names. `find_duplicates.py` groups files with exactly matching contents and estimates the space you could save by keeping one copy.
 
-`find_duplicates.py` scans a folder and groups files with identical contents. It reports how much space could be saved by keeping one copy of each group. It does not rename, move, or delete anything.
+```bash
+python find_duplicates.py ~/Downloads
+python find_duplicates.py ~/Downloads --min-size 1048576
+```
 
-### Requirements
+The optional `--min-size` value is in bytes. The default is 1 byte. Files are compared by size first and then SHA-256. Symbolic links are skipped.
+
+## Find the largest files
+
+When a drive is getting full, `largest_files.py` shows which files take up the most space.
+
+```bash
+python largest_files.py ~/Downloads
+python largest_files.py ~/Downloads --top 10
+```
+
+The optional `--top` value controls how many results to show. The default is 20.
+
+## Summarize a folder by file type
+
+`folder_report.py` counts files and adds up their sizes by extension, which can help show what kinds of files dominate a folder.
+
+```bash
+python folder_report.py ~/Downloads
+```
+
+Files without an extension are included under `[no extension]`.
+
+## Requirements
 
 - Python 3.9 or newer
 - No third-party packages
 
-### Run it
-
-Scan the current folder:
-
-```bash
-python find_duplicates.py
-```
-
-Scan a specific folder:
-
-```bash
-python find_duplicates.py ~/Downloads
-```
-
-Ignore files smaller than 1 MB:
-
-```bash
-python find_duplicates.py ~/Downloads --min-size 1048576
-```
-
-The script compares file sizes first, then checks matching candidates with SHA-256. Symbolic links are skipped. If a file cannot be read, the script prints a warning and continues.
-
-Review the results before removing anything. The report is informational; the script never changes your files.
+Each tool scans folders recursively, skips symbolic links, and reports items it cannot read. The tools only display information; they do not rename, move, or delete files.
