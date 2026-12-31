@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import re
 from pathlib import Path
 
 
@@ -15,21 +14,6 @@ WINDOWS_RESERVED = {
     *(f"LPT{number}" for number in range(1, 10)),
 }
 INVALID_WINDOWS_CHARS = set('<>:"/\\|?*')
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Find file and folder names that may not work on Windows."
-    )
-    parser.add_argument("directory", type=Path, help="folder to inspect")
-    parser.add_argument(
-        "--max-path",
-        type=int,
-        default=240,
-        metavar="CHARS",
-        help="warn when a full path is longer than this (default: 240)",
-    )
-    return parser.parse_args()
 
 
 def reasons_for(path: Path, root: Path, max_path: int) -> list[str]:
