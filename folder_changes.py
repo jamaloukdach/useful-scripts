@@ -78,6 +78,8 @@ def scan_folder(root: Path, snapshot_path: Path) -> tuple[dict[str, dict[str, An
 
 def load_snapshot(path: Path) -> dict[str, dict[str, Any]]:
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("snapshot must contain a JSON object")
     if data.get("version") != 1 or not isinstance(data.get("files"), dict):
         raise ValueError("unsupported or invalid snapshot format")
     return data["files"]
